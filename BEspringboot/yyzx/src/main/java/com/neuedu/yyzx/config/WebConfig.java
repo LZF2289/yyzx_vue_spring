@@ -25,6 +25,17 @@ public class WebConfig implements WebMvcConfigurer {
     public void addFormatters(FormatterRegistry registry) {
         registry.addConverter(new DateConverter());
     }
+    
+    /**
+     * 静态资源映射
+     */
+    @Override
+    public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        // 映射图片资源
+        registry.addResourceHandler("/images/**")
+                .addResourceLocations("file:images/");
+    }
+    
     /**
      * 拦截器校验Token
      */
@@ -35,7 +46,8 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addInterceptor(checkTokenInterceptor)
                 .addPathPatterns("/**") //拦截所有的 url
                 .excludePathPatterns("/user/login")//排除url: /user/login (登录)
-                .excludePathPatterns("/swagger-resources/**", "/webjars/**", "/v2/**", "/swagger-ui.html/**","/doc.html/**","/");
+                .excludePathPatterns("/swagger-resources/**", "/webjars/**", "/v2/**", "/swagger-ui.html/**","/doc.html/**","/")
+                .excludePathPatterns("/images/**"); // 排除图片资源
     }
 
 
